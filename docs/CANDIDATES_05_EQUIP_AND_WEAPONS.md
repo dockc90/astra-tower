@@ -18,7 +18,7 @@
 
 | 번호 | 5등급 진화 매칭 컨셉 | 미리보기 (`1:1`) |
 | :---: | :--- | :---: |
-| **GS-1** | **1단계 노말 — 실버 뱅가드 나이트 클레이모어** | ![GS-1](../design-candidates/weapons/greatsword/gs_01.png) |
+| **GS-1** | **1단계 노말 — 수련 용병의 무광 강철 대검 (무장식 기본형)** | ![GS-1](../design-candidates/weapons/greatsword/gs_01.png) |
 | **GS-2** | **2단계 레어 — 아주르 프로스트윙 사파이어 대검** | ![GS-2](../design-candidates/weapons/greatsword/gs_02.png) |
 | **GS-3** | **3단계 에픽 — 아스트라 자수정 스타브레이커 대검** | ![GS-3](../design-candidates/weapons/greatsword/gs_03.png) |
 | **GS-4** | **4단계 유니크 — 솔라 발키리 황금 성광 대검** | ![GS-4](../design-candidates/weapons/greatsword/gs_04.png) |
@@ -30,7 +30,7 @@
 
 | 번호 | 5등급 진화 매칭 컨셉 | 미리보기 (`1:1`) |
 | :---: | :--- | :---: |
-| **DB-1** | **1단계 노말 — 실버 윈드러너 트윈 세이버** | ![DB-1](../design-candidates/weapons/dualblade/db_01.png) |
+| **DB-1** | **1단계 노말 — 견습 모험가의 무광 강철 쌍단검 (무장식 기본형)** | ![DB-1](../design-candidates/weapons/dualblade/db_01.png) |
 | **DB-2** | **2단계 레어 — 글래시어 사파이어 트윈 팔콘 쌍검** | ![DB-2](../design-candidates/weapons/dualblade/db_02.png) |
 | **DB-3** | **3단계 에픽 — 템페스트 에메랄드 & 바이올렛 환영 비도 쌍검** | ![DB-3](../design-candidates/weapons/dualblade/db_03.png) |
 | **DB-4** | **4단계 유니크 — 발키리 페더라이트 백금·골드 쌍검** | ![DB-4](../design-candidates/weapons/dualblade/db_04.png) |
@@ -42,7 +42,7 @@
 
 | 번호 | 5등급 진화 매칭 컨셉 | 미리보기 (`1:1`) |
 | :---: | :--- | :---: |
-| **MB-1** | **1단계 노말 — 옵시디언 실버 초승달 스펠블레이드** | ![MB-1](../design-candidates/weapons/magicblade/mb_01.png) |
+| **MB-1** | **1단계 노말 — 초보 마검사의 기본 흑철 세검 (무발광 기본형)** | ![MB-1](../design-candidates/weapons/magicblade/mb_01.png) |
 | **MB-2** | **2단계 레어 — 팬텀 프로스트소울 부유 마나코어 룬검** | ![MB-2](../design-candidates/weapons/magicblade/mb_02.png) |
 | **MB-3** | **3단계 에픽 — 어비설 자수정 보이드위버 분열 마검** | ![MB-3](../design-candidates/weapons/magicblade/mb_03.png) |
 | **MB-4** | **4단계 유니크 — 솔라 이클립스 흑금 태양환 대마검** | ![MB-4](../design-candidates/weapons/magicblade/mb_04.png) |
