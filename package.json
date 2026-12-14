@@ -1,0 +1,19 @@
+{
+  "name": "astra-tower-2d",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "tsc && vite build",
+    "preview": "vite preview --port 4173",
+    "sync": "node scripts/sync.mjs",
+    "env:push": "node scripts/env-push.mjs",
+    "deploy": "npx vercel deploy --prod --yes --scope dockc",
+    "deploy:preview": "npx vercel deploy --yes --scope dockc"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

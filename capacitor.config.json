@@ -1,0 +1,9 @@
+{
+  "appId": "com.astratower.fantasy2d",
+  "appName": "아스트라 타워",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
