@@ -30,19 +30,21 @@
 2. **초기 프로토타입(v2) 코드 및 Vercel Pro 멀티 PC 배포 파이프라인 구축 완료**:
    - `src/` 내 기본 플레이어블 프로토타입 구축 및 `https://astra-tower.vercel.app` Production 배포 완료.
    -*(참고: `src/` 코드는 유저 요청에 따라 기획 확정 및 캐릭터 에셋 컨펌을 먼저 진행하느라 아직 위 v4 최종 기획 반영 전 상태입니다.)*
-3. **초기 캐릭터 10인(남5 · 여5) V2 리뉴얼(얼굴·헤어 10인 완전 차별화 + 남성 근육/여성 예쁜 몸매 반영) 변신 페어 20장 생성 완료**:
-   - 파일 위치: `design-candidates/heroes-rpg7/` (`m1..m5_rpg_basic.png`, `m1..m5_rpg_legend.png`, `f1..f5_rpg_basic.png`, `f1..f5_rpg_legend.png` 총 20장 — Google Flow `Nano Banana 3` `dockc90japan@gmail.com` 제작)
-   - 비교 시안 문서: `docs/CANDIDATES_02_HERO_PAIRS.md`
-   - **현재 상태**: **V2 리뉴얼 시안 유저 최종 컨펌(`"통과"`) 대기 중**
+3. **초기 캐릭터 10인(남5 · 여5) V2 리뉴얼 변신 페어 20장 최종 통과 & 정식 편입 완료 (`✅ 통과`)**:
+   - 정식 편입 위치: `public/assets/heroes/` (`m1..m5_rpg_basic.png`, `m1..m5_rpg_legend.png`, `f1..f5_rpg_basic.png`, `f1..f5_rpg_legend.png` 총 20장)
+   - 비교 시안 기록: `docs/CANDIDATES_02_HERO_PAIRS.md`
+4. **② 베이스캠프 배경 성소 (`9:16` 세로 규격) 5개 후보 생성 완료**:
+   - 후보 위치: `design-candidates/camp-bg/camp_bg_01.png` ~ `camp_bg_05.png` (총 5장)
+   - 비교 시안 문서: `docs/CANDIDATES_03_CAMP_BG.md`
+   - **현재 상태**: **베이스캠프 배경 5후보 중 유저 최종 선택(`"1번~5번 중 통과"`) 대기 중**
 
 ---
 
 ## 3. 다른 PC에서 바로 이어서 진행할 다음 순서 (Next Steps)
 
-1. **캐릭터 10인(`docs/CANDIDATES_02_HERO_PAIRS.md`) 컨펌 확인**:
-   - 유저가 `"통과"`하면 `design-candidates/heroes-rpg7/*.png` 20장을 `public/assets/heroes/`로 정식 편입하고, 수정 요청 번호가 있으면 해당 캐릭터만 `ego` 브라우저(`dockc90japan@gmail.com`)에서 재생성합니다.
+1. **② 베이스캠프 9:16 배경 성소(`docs/CANDIDATES_03_CAMP_BG.md`) 컨펌 확인**:
+   - 유저가 선택한 번호(`1번`~`5번`)를 `public/assets/camp_bg.png`로 정식 적용합니다.
 2. **후속 에셋 5후보 순차 제작 & 컨펌 (`docs/GAME_DESIGN_PLAN.md` 6절 순서)**:
-   - ② 베이스캠프 9:16 배경 성소 (5후보)
    - ③ 무기·날개·헤일로·마법진 단계별 이펙트 및 `투구 투명화 OFF`용 투구 외형 (5후보)
    - ④ 8부위 장비 등급별 아이콘 / 무기 외형 (5후보)
    - ⑤ 마탑 5대 권역 탑뷰 맵 & 몬스터·중간보스·층보스 (5후보)
