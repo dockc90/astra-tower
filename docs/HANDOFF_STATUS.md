@@ -36,24 +36,21 @@
    - **① 초기 캐릭터 10인 변신 페어 20장 (`✅ 완결`)**: `public/assets/heroes/` (`m1..m5_rpg_basic/legend.png`, `f1..f5_rpg_basic/legend.png`) — `docs/CANDIDATES_02_HERO_PAIRS.md`
    - **② 층별 진화 베이스캠프 배경 11종 (`✅ 11/11 전 구간 완결`)**: `public/assets/camp/camp_stage01_01_05.png`부터 `camp_stage11_clear50.png`까지 총 11종 (`1-4`, `2-2`, `3-3`, `4-4`, `5-1`, `6-4`, `7-1`, `8-5`, `9-1`, `10-2`, `11-1`) — `docs/CANDIDATES_03_CAMP_BG.md`
    - **③ 부위별 레이어 강화 이펙트 & 착용 투구 V2 25종 (`✅ 25/25 전종 다중 채택 완결`)**: `public/assets/vfx/` (`wings/`, `circles/`, `halos/`, `swords/`, `helmets/`) — `docs/CANDIDATES_04_VFX_AND_HELMETS.md`
-   - **④ 8부위 장비 아이콘 & 3대 신격 세트 (`🔄 현재 73종 확정 및 public/assets/ 편입 완료`)**:
+   - **④ 8부위 장비 아이콘 & 3대 신격 세트 (`🔄 현재 94종 확정 및 public/assets/ 편입 완료`)**:
      - 공용 무기 3계열 15종: `public/assets/weapons/` (`greatsword/`, `dualblade/`, `magicblade/` — 5단계 태양신·대천사 / 폭풍신 / 마신 반영 완료)
      - 남성 갑옷 3계열 15종: `public/assets/equip/armor_solar/`, `armor_tempest/`, `armor_crimson/` (5단계 3신격 반영 완료)
      - 여성 S라인 갑옷 3계열 15종: `public/assets/equip/armor_solar_f/`, `armor_tempest_f/`, `armor_crimson_f/` (5단계 3신격 반영 완료)
-     - 공용 투구·공용 장갑·남성 장화·남성 벨트 (1-4단계 각 4종 + 5단계 3신격[`solar / tempest / crimson`] 각 3종 = 28종): `public/assets/equip/{helmets,gloves,boots,belts}/` 및 `public/assets/equip/legendary_deities/{solar,tempest,crimson}/` 편입 완료 — `docs/CANDIDATES_05_EQUIP_AND_WEAPONS.md`
+     - 공용 투구·공용 장갑·남성 장화·남성 벨트 (1-4단계 각 4종 + 5단계 3신격[`solar / tempest / crimson`] 각 3종 = 28종): `public/assets/equip/{helmets,gloves,boots,belts}/` 및 `public/assets/equip/legendary_deities/{solar,tempest,crimson}/` 편입 완료
+     - 여성 S라인 힐 롱부츠·코르셋 벨트·공용 목걸이 (1-4단계 각 4종 + 5단계 3신격 각 3종 = 21종): `public/assets/equip/{boots_f,belts_f,necklaces}/` 및 `public/assets/equip/legendary_deities/{solar,tempest,crimson}/` 편입 완료 — `docs/CANDIDATES_05_EQUIP_AND_WEAPONS.md`
 
 ---
 
 ## 3. 집 PC에서 `"동기화해줘"` 후 바로 이어서 진행할 작업 순서 (Next Steps)
 
-1. **④ 장비 아이콘 잔여분 마무리 (`docs/CANDIDATES_05_EQUIP_AND_WEAPONS.md` 5차·6차 배치)**:
-   - **④-5차 배치 (`🔄 21종 후보 생성 완료 · 유저 검수 대기 중`)**:
-     - **여성용 S라인 `👠 힐 롱부츠`** (`design-candidates/equip-icons/boots_f/` 1-4단계 4종 + `legendary_deities/` 3신격 3종 = 7종)
-     - **여성용 S라인 `🎗️ 코르셋·스커트 가드 벨트`** (`design-candidates/equip-icons/belts_f/` 1-4단계 4종 + `legendary_deities/` 3신격 3종 = 7종)
-     - **공용 `📿 목걸이`** (`design-candidates/equip-icons/necklaces/` 1-4단계 4종 + `legendary_deities/` 3신격 3종 = 7종)
-     - 유저 `"통과"` 시 `public/assets/equip/` 정식 편입 진행
-   - **④-6차 배치 (장비 완결)**:
-     - **공용 `💍 반지 3계열`** (`☀️ 태양신·대천사 성광 반지 5등급` + `🌪️ 천공 폭풍신 질풍 반지 5등급` + `🩸 혈염 마신 흡혈 반지 5등급` = 총 15종)
+1. **④ 장비 아이콘 최종 6차 배치 검수 확정 (`docs/CANDIDATES_05_EQUIP_AND_WEAPONS.md`)**:
+   - **④-6차 배치 (`🔄 15종 후보 생성 완료 · 유저 검수 대기 중`)**:
+     - **공용 `💍 반지 3계열`** (`design-candidates/equip-icons/{rings_solar,rings_tempest,rings_crimson}/` 각 5등급 = 총 15종)
+     - 유저 `"통과"` 시 `public/assets/equip/` 정식 편입하여 **8부위 장비 아이콘 전종(109종, 3대 신격 분기 포함) 100% 완결**
 2. **⑤ 마탑 5대 권역 탑뷰(`Top-View`) 맵 & 몬스터 · 중간보스(`03`) · 층보스(`05`) · 고대 신룡 (각 5후보 생성 → 유저 통과 후 편입)**:
    - `1-10층 고대 폐허` / `11-20층 망자의 지하성소` / `21-30층 홍련의 용암성채` / `31-40층 창공의 뇌전 첨탑` / `41-50층 공허의 마왕성`
 3. **⑥ BGM 및 타격/강화 사운드 (Google 생태계 / Google Flow / MusicFX via `ego-browser` 5후보 생성 → 유저 통과 후 편입)**
