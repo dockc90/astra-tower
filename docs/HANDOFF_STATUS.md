@@ -35,10 +35,13 @@
    - 비교 시안 기록: `docs/CANDIDATES_02_HERO_PAIRS.md`
 4. **② 층별 진화 베이스캠프 배경 성소 11종 최종 완결 (`✅ 11/11 전 구간 통과 및 편입 완료`)**:
    - 정식 편입 위치: `public/assets/camp/camp_stage01_01_05.png`부터 `camp_stage11_clear50.png`까지 총 11종 (`1-4`, `2-2`, `3-3`, `4-4`, `5-1`, `6-4`, `7-1`, `8-5`, `9-1`, `10-2`, `11-1`).
-5. **③ 부위별 레이어 강화 이펙트 1차 배치 (갑옷 입체 날개 5후보 & 반지 회전 마법진 5후보 = 총 10장) 생성 완료**:
-   - 후보 위치: `design-candidates/vfx/wings/wings_01..05.png`(5장), `design-candidates/vfx/circles/circle_01..05.png`(5장)
+5. **③ 부위별 레이어 강화 이펙트 & 착용 투구 외형 (총 25장 중 1차 10장 확정 · 2차 15장 컨펌 대기)**:
+   - **1차 배치 (`✅ 단계별·반지별 다중 채택 통과`)**: 갑옷 입체 수호 날개(`W-1`부터 `W-5`) & 반지 발밑 회전 마법진(`C-1`부터 `C-5`) 총 10종을 `public/assets/vfx/wings/` 및 `public/assets/vfx/circles/`(대표 `vfx_wings.png`, `vfx_circle.png` 포함)에 정식 편입 완료.
+   - **2차 배치 (`🔄 15종 생성 완료 · 유저 선택 대기 중`)**:
+     - 머리 위 성광 왕관 헤일로 5종: `design-candidates/vfx/halos/halo_01..05.png` (`H-1`부터 `H-5`)
+     - 등 뒤 부유 환영 신검 5종: `design-candidates/vfx/swords/swords_01..05.png` (`S-1`부터 `S-5`)
+     - `투구 투명화 OFF` 정면 착용 5등급 투구 외형 5종: `design-candidates/vfx/helmets/helmet_01..05.png` (`T-1`부터 `T-5`, 초기 3/4 각도 5종은 `design-candidates/equip-icons/helmets/`에 카테고리 ④ 장비 아이콘 후보로 보존)
    - 비교 시안 문서: `docs/CANDIDATES_04_VFX_AND_HELMETS.md`
-   - **현재 상태**: **날개(`W-1`부터 `W-5`) 및 마법진(`C-1`부터 `C-5`) 유저 선택 대기 중** (단일 대표 선택 또는 등급/반지별 다중 매칭 선택 가능 · 확정 즉시 ③-2차 배치인 왕관 헤일로 5후보 · 부유 환영 신검 5후보 · 투구 외형 5후보 생성)
 
 ---
 
