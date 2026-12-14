@@ -1,0 +1,783 @@
+:root {
+  --bg-deep: #0e0a16;
+  --bg-panel: #191226;
+  --bg-panel-2: #221833;
+  --slot-purple: #5c4282;
+  --slot-purple-dark: #382554;
+  --parchment: #dfd3bd;
+  --parchment-dark: #c5b497;
+  --gold: #ffd43b;
+  --gold-soft: #ffe066;
+  --crimson: #ff4d6d;
+  --emerald: #51cf66;
+  --cyan: #66d9e8;
+  --border-gold: rgba(235, 192, 108, 0.38);
+  --text-main: #f3effb;
+  --text-sub: #b5a8cc;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 25% 15%, #231638 0%, #0d0914 70%);
+  color: var(--text-main);
+  font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+}
+
+.sb-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 12px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 상단 통합 HUD (슬롯바운드 스타일) */
+.sb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(33, 24, 50, 0.96), rgba(20, 14, 32, 0.96));
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 9px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sb-brand-title {
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.3px;
+  color: var(--gold-soft);
+}
+
+.sb-brand-sub {
+  font-size: 11px;
+  color: var(--text-sub);
+  background: rgba(255, 212, 59, 0.12);
+  border: 1px solid rgba(255, 212, 59, 0.3);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.sb-hud-metrics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sb-pill {
+  background: rgba(12, 8, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sb-pill.gold {
+  border-color: rgba(255, 212, 59, 0.45);
+  color: var(--gold-soft);
+}
+
+.sb-pill.life {
+  border-color: rgba(255, 77, 109, 0.45);
+  color: #ff8787;
+}
+
+.sb-pill.cap {
+  border-color: rgba(102, 217, 232, 0.4);
+  color: #99e9f2;
+}
+
+.sb-pill.nudge {
+  border-color: rgba(199, 139, 255, 0.45);
+  color: #e5dbff;
+}
+
+.sb-pill.wave {
+  border-color: rgba(255, 169, 77, 0.5);
+  color: #ffd8a8;
+}
+
+.sb-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sb-btn {
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #2b1f42;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  transition: transform 0.1s ease, filter 0.15s ease, background 0.15s ease;
+}
+
+.sb-btn:hover:not(:disabled) {
+  filter: brightness(1.14);
+}
+
+.sb-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.sb-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sb-btn.speed-active {
+  background: #5f3dc4;
+  border-color: #b197fc;
+  color: #ffffff;
+}
+
+.sb-btn.start-battle {
+  background: linear-gradient(135deg, #e03131, #c92a2a);
+  border-color: #ffa8a8;
+  font-size: 13.5px;
+  padding: 8px 16px;
+  box-shadow: 0 0 14px rgba(224, 49, 49, 0.45);
+}
+
+/* 메인 2분할 레이아웃: 좌측 3x3 악마 슬롯머신 + 우측 탑뷰 전장 */
+.sb-main-grid {
+  display: grid;
+  grid-template-columns: 368px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .sb-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 좌측 슬롯머신 하우징 */
+.slot-cabinet {
+  background: linear-gradient(180deg, #4b356e 0%, #2a1c40 100%);
+  border: 3px solid #8463b3;
+  border-radius: 18px;
+  padding: 14px 16px 16px;
+  position: relative;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.18);
+}
+
+.slot-demon-crest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #211333, #3a1d4f, #211333);
+  border: 1px solid rgba(255, 135, 135, 0.35);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.demon-face {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffa8a8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.spin-cost-badge {
+  background: #140c20;
+  border: 1.5px solid var(--gold);
+  color: var(--gold-soft);
+  padding: 4px 11px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+/* 피버 천장 게이지 (원작 억까 완벽 보완) */
+.fever-wrap {
+  margin-bottom: 10px;
+  background: rgba(13, 8, 23, 0.72);
+  border: 1px solid rgba(255, 169, 77, 0.35);
+  border-radius: 9px;
+  padding: 6px 10px;
+}
+
+.fever-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #ffd8a8;
+  margin-bottom: 4px;
+}
+
+.fever-track {
+  height: 8px;
+  background: #1f1630;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fever-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff922b, #ffd43b, #ff4d6d);
+  transition: width 0.25s ease;
+}
+
+/* 열 잠금 헤더 */
+.reel-locks-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 6px;
+  padding-right: 30px;
+}
+
+.lock-btn {
+  cursor: pointer;
+  background: rgba(18, 12, 30, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #d0c4e8;
+  border-radius: 7px;
+  padding: 4px 0;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.lock-btn.locked {
+  background: rgba(255, 212, 59, 0.22);
+  border-color: var(--gold);
+  color: var(--gold-soft);
+}
+
+/* 3x3 양피지 릴 창 + 우측 빨간 물리 레버 */
+.slot-body-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.reel-window {
+  flex: 1;
+  position: relative;
+  background: #1a1126;
+  border: 3px solid #221533;
+  border-radius: 12px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.65);
+}
+
+.reel-cell {
+  height: 84px;
+  background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+  border: 2px solid #8d795b;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 2px 5px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.reel-cell.spinning {
+  animation: reelShake 0.11s infinite alternate;
+  filter: blur(0.6px);
+}
+
+.reel-cell.matched {
+  border-color: #ff922b;
+  box-shadow: 0 0 15px rgba(255, 212, 59, 0.9), inset 0 0 10px rgba(255, 212, 59, 0.55);
+  transform: scale(1.04);
+  z-index: 2;
+}
+
+.reel-sym-icon {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.reel-sym-label {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #2f2318;
+}
+
+@keyframes reelShake {
+  from {
+    transform: translateY(-3px);
+  }
+  to {
+    transform: translateY(3px);
+  }
+}
+
+.payline-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* 우측 빨간 슬롯 레버 */
+.lever-track {
+  width: 24px;
+  background: #1b1128;
+  border: 2px solid #6c4f99;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 10px;
+}
+
+.lever-shaft {
+  width: 6px;
+  height: 120px;
+  background: linear-gradient(90deg, #adb5bd, #f8f9fa, #868e96);
+  border-radius: 4px;
+  transition: height 0.18s ease, transform 0.18s ease;
+}
+
+.lever-knob {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #ff8787, #e03131 60%, #861515 100%);
+  border: 2px solid #ffc9c9;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  position: absolute;
+  top: 6px;
+  transition: top 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lever-track.pulled .lever-knob {
+  top: 190px;
+}
+
+.lever-track.pulled .lever-shaft {
+  transform: translateY(80px) scaleY(0.55);
+}
+
+/* 넛지(Nudge) 조작 행 */
+.nudge-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 7px;
+  padding-right: 30px;
+}
+
+.nudge-pair {
+  display: flex;
+  gap: 4px;
+}
+
+.nudge-btn {
+  flex: 1;
+  cursor: pointer;
+  background: #231738;
+  border: 1px solid rgba(199, 139, 255, 0.35);
+  color: #e5dbff;
+  border-radius: 6px;
+  padding: 4px 0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nudge-btn:hover:not(:disabled) {
+  background: #3b265e;
+}
+
+.nudge-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.spin-main-btn {
+  margin-top: 10px;
+  width: 100%;
+  cursor: pointer;
+  background: linear-gradient(135deg, #f59f00, #e67700);
+  border: 2px solid #ffe066;
+  color: #191004;
+  font-weight: 900;
+  font-size: 15px;
+  padding: 11px;
+  border-radius: 11px;
+  box-shadow: 0 6px 18px rgba(245, 159, 0, 0.38);
+}
+
+.spin-main-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.slot-result-log {
+  margin-top: 9px;
+  min-height: 40px;
+  background: rgba(12, 8, 20, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #e9d8fd;
+}
+
+.symbol-legend {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+
+.legend-item {
+  background: rgba(14, 10, 24, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  padding: 4px 7px;
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+/* 우측 전장 & 코어 & 대기석 & DPS 미터 */
+.arena-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cores-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: rgba(23, 16, 36, 0.92);
+  border: 1px solid rgba(199, 139, 255, 0.28);
+  border-radius: 11px;
+  padding: 7px 12px;
+}
+
+.core-chip {
+  background: linear-gradient(135deg, #2b1d42, #1d132e);
+  border: 1px solid rgba(255, 212, 59, 0.42);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff3bf;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.arena-stage-wrap {
+  display: grid;
+  grid-template-columns: 1fr 195px;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .arena-stage-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.canvas-frame {
+  background: #140e1e;
+  border: 2px solid rgba(214, 177, 106, 0.4);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+#slot-battle-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: grab;
+}
+
+#slot-battle-canvas:active {
+  cursor: grabbing;
+}
+
+.dps-panel {
+  background: rgba(22, 15, 34, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dps-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--gold-soft);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 6px;
+}
+
+.dps-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+}
+
+.dps-row-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dps-bar-bg {
+  height: 5px;
+  background: #130d1e;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dps-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff922b, #ff4d6d);
+}
+
+/* 하단 대기석 & 선택 유닛 상세 흡수/전직 커맨드 패널 */
+.tactical-dock {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .tactical-dock {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bench-box,
+.inspector-box {
+  background: rgba(23, 16, 36, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.box-header {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #e5dbff;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bench-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.bench-card {
+  background: #150f22;
+  border: 1.5px solid rgba(255, 255, 255, 0.13);
+  border-radius: 9px;
+  padding: 7px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+}
+
+.bench-card.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 10px rgba(255, 212, 59, 0.35);
+}
+
+.bench-card.empty {
+  opacity: 0.4;
+  cursor: default;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+}
+
+.bench-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.mini-btn {
+  flex: 1;
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 5px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #2c1e44;
+  color: #fff;
+}
+
+.mini-btn.absorb {
+  background: #5f3dc4;
+  border-color: #b197fc;
+}
+
+.inspector-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 7px 0;
+  font-size: 11.5px;
+}
+
+.stat-tag {
+  background: #130d1f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+.imprint-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.imprint-pill {
+  background: rgba(255, 212, 59, 0.12);
+  border: 1px solid rgba(255, 212, 59, 0.38);
+  color: #ffe066;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* 모달 (코어 드래프트 & 2갈래 상위 직업 전직) */
+.sb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 4, 12, 0.82);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.sb-modal {
+  max-width: 780px;
+  width: 100%;
+  background: linear-gradient(180deg, #271a3d 0%, #160e24 100%);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+.sb-modal h2 {
+  margin: 0 0 6px;
+  color: var(--gold-soft);
+  font-size: 20px;
+}
+
+.sb-modal p {
+  margin: 0 0 16px;
+  color: var(--text-sub);
+  font-size: 13px;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.choice-card {
+  background: #1a112a;
+  border: 1.5px solid rgba(255, 212, 59, 0.35);
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.choice-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  background: #25183b;
+}
+
+.choice-icon {
+  font-size: 32px;
+  margin-bottom: 6px;
+}
+
+.choice-title {
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff3bf;
+  margin-bottom: 4px;
+}
+
+.choice-tag {
+  display: inline-block;
+  font-size: 11px;
+  color: #d0bfff;
+  background: rgba(151, 117, 250, 0.18);
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.choice-desc {
+  font-size: 12.5px;
+  color: #dee2e6;
+  line-height: 1.45;
+}
