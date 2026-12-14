@@ -100,14 +100,18 @@ function drawCoverImage(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
   w: number,
-  h: number
-): void {
+  h: number,
+  verticalAlign = 0.5
+): { offsetX: number; offsetY: number; dw: number; dh: number } {
   const iw = img.naturalWidth || img.width;
   const ih = img.naturalHeight || img.height;
   const scale = Math.max(w / iw, h / ih);
   const dw = iw * scale;
   const dh = ih * scale;
-  ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+  const offsetX = (w - dw) / 2;
+  const offsetY = (h - dh) * verticalAlign;
+  ctx.drawImage(img, offsetX, offsetY, dw, dh);
+  return { offsetX, offsetY, dw, dh };
 }
 
 // =========================================================
@@ -144,9 +148,10 @@ export function drawBaseCampShowcase(
     ringTier
   } = opts;
 
-  // 1) 베이스캠프 일러스트 배경 (Google Flow 9:16 배경)
+  // 1) 베이스캠프 일러스트 배경 (Google Flow 9:16 배경 — 하단 원형 석조 단상이 메뉴바 위로 온전히 보이도록 0.72 정렬)
+  let bgRect = { offsetX: 0, offsetY: 0, dw: w, dh: h };
   if (ASSETS.campBg) {
-    drawCoverImage(ctx, ASSETS.campBg, w, h);
+    bgRect = drawCoverImage(ctx, ASSETS.campBg, w, h, 0.72);
     // 캐릭터 이펙트가 더욱 돋보이도록 은은한 비네팅
     const vig = ctx.createRadialGradient(
       w * 0.5,
@@ -169,26 +174,38 @@ export function drawBaseCampShowcase(
     ctx.fillRect(0, 0, w, h);
   }
 
-  // 모루/대장간이 열려 있으면 상단 중앙에 캐릭터가 잘 보이도록 배치, 평소에는 화면 정중앙에 아주 크게 표시!
+  // 모루/대장간이 열려 있으면 상단 중앙에 배치, 평소에는 9:16 배경 이미지 속 원형 석조 단상 정중앙(0.795 * dh)에 정확히 접지!
   const cx = w * 0.5;
-  const footY = drawerOpen ? h * 0.42 : zoomInspect ? h * 0.77 : h * 0.73;
   const baseHeroH = drawerOpen
     ? Math.min(220, h * 0.31)
-    : Math.min(330, h * 0.44);
-  const heroH = baseHeroH * (zoomInspect && !drawerOpen ? 1.24 : 1.0);
-  const breathe = Math.sin(time * 2.6) * 3.5;
+    : Math.min(340, h * 0.44);
+  const heroH = baseHeroH * (zoomInspect && !drawerOpen ? 1.2 : 1.0);
+  const pedestalCenterY = Math.min(
+    bgRect.offsetY + bgRect.dh * 0.795,
+    h - 145
+  );
+  // groundY: 양발 사이 무게중심(원형 석조 단상 중앙), footY: 앞발 부츠 최하단 접지선
+  const groundY = drawerOpen
+    ? h * 0.43
+    : zoomInspect
+      ? Math.min(pedestalCenterY + 12, h - 134)
+      : pedestalCenterY;
+  const footY = groundY + heroH * 0.02;
+  // 발은 바닥에 고정된 채 상체만 미세하게 호흡하도록 수직 호흡 스케일 사용 (공중 부양 방지)
+  const breatheScale = 1 + Math.sin(time * 2.4) * 0.006;
+  const breathe = Math.sin(time * 2.4) * 2.0;
 
   const wTier = weaponTier.tier;
   const aTier = armorTier.tier;
   const rTier = ringTier.tier;
 
-  // 2) 발밑 반지(Ring) 강화 이펙트: 대형 원근 회전 마법진!
+  // 2) 발밑 반지(Ring) 강화 이펙트: 원형 석조 단상 바닥면에 일치하는 원근 회전 마법진!
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  const circleRadius = heroH * (0.48 + rTier * 0.065);
+  const circleRadius = heroH * (0.46 + rTier * 0.062);
 
   ctx.save();
-  ctx.translate(cx, footY - 8);
+  ctx.translate(cx, groundY);
   ctx.scale(1, 0.36);
 
   if (ASSETS.vfxCircle && rTier >= 1) {
@@ -356,11 +373,36 @@ export function drawBaseCampShowcase(
   // 5) 뒤쪽 공전 비전 위습 (3D 깊이감: sin(a) < 0 인 위습은 캐릭터 뒤에 그림)
   drawOrbitingWisps3D(ctx, cx, footY - heroH * 0.48, heroH * 0.42, time, ringTier, 'back');
 
-  // 6) 대형 메인 영웅 캐릭터 스프라이트 렌더링!
+  // 6) 발밑 사실적 접지 그림자(Contact Ground Shadow) + 대형 메인 영웅 캐릭터 스프라이트 렌더링!
+  ctx.save();
+  const shadowRx = heroH * 0.24;
+  const shadowRy = heroH * 0.058;
+  const shadowGrad = ctx.createRadialGradient(
+    cx,
+    groundY + 2,
+    shadowRx * 0.12,
+    cx,
+    groundY + 2,
+    shadowRx
+  );
+  shadowGrad.addColorStop(0, 'rgba(3, 6, 15, 0.68)');
+  shadowGrad.addColorStop(0.55, 'rgba(3, 6, 15, 0.38)');
+  shadowGrad.addColorStop(1, 'rgba(3, 6, 15, 0)');
+  ctx.fillStyle = shadowGrad;
+  ctx.save();
+  ctx.translate(cx, groundY + 2);
+  ctx.scale(1, shadowRy / shadowRx);
+  ctx.beginPath();
+  ctx.arc(0, 0, shadowRx, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  ctx.restore();
+
   ctx.save();
   const lungeScale = swingProgress > 0 ? 1 + Math.sin(swingProgress * Math.PI) * 0.06 : 1;
-  ctx.translate(cx, footY + breathe);
-  ctx.scale(lungeScale, lungeScale);
+  // 발끝(footY)을 피벗으로 고정하여 발이 바닥에서 절대 뜨지 않게 렌더링
+  ctx.translate(cx, footY);
+  ctx.scale(lungeScale, lungeScale * breatheScale);
 
   if (ASSETS.heroCamp) {
     const iw = ASSETS.heroCamp.width;
