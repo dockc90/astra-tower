@@ -78,6 +78,7 @@
 
 새로운 PC나 새 대화 세션에서 작업을 이어갈 때 에이전트는 작업 시작 전 아래 문서를 먼저 확인하여 기획·에셋 컨펌 규칙을 그대로 승계한다:
 
-- **`docs/HANDOFF_STATUS.md`**: 현재 진행 단계, `ego` 브라우저(`dockc90japan@gmail.com`) + **5후보 생성 후 유저 통과(`"통과"`) 시에만 게임 적용** 원칙, 바로 이어서 수행할 다음 작업 목록
+- **`docs/HANDOFF_STATUS.md`**: 현재 진행 단계, `ego` 브라우저(`dockc90japan@gmail.com`) + **5후보 생성 후 유저 통과(`"통과"`) 시에만 게임 적용** 원칙, 바로 이어서 수행할 다음 작업 목록 (슬롯바운드 벤치마킹 신규 트랙 포함)
+- **`docs/SLOTBOUND_BENCHMARK_PLAN.md` & `slotbound.html` (`src/slotbound/`)**: 1인 개발 스팀 흥행작 《슬롯바운드(Slotbound)》 벤치마킹 마스터 기획서 및 즉시 플레이 가능한 3×3 슬롯 오토배틀 디펜스 MVP 프로토타입 (`https://astra-tower.vercel.app/slotbound.html`)
 - **`docs/GAME_DESIGN_PLAN.md`**: 최종 확정 마스터 게임 기획서 (초기 캐릭터 10인 불꽃띠 변신, 투구 투명화 옵션, 8부위×5등급×최대 `+15`강, 장비 자랑 게시판, 정규 50층 탑뷰 자동이동 토벌, 무과금 완주 보장 설계)
 - **`docs/CANDIDATES_02_HERO_PAIRS.md` & `design-candidates/heroes-rpg7/`**: 2D 모바일 RPG 표준 비율(`약 7등신`, `3:4`) 초기 캐릭터 10인 `[기본템 ↔ 레전더리]` 후보 이미지 20장 비교 시안
