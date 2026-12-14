@@ -1,49 +1,33 @@
 # ⚔️ [에셋 컨펌 #5] 8부위 장비 등급별 아이콘 & 무기 3계열 외형 트래커
 
-> **설계 원칙**: 대장간 강화 쇼케이스, 하위 장비 합성 승급(`노말 → 레어 → 에픽 → 유니크 → 레전더리`), 그리고 **🏆 내 장비 자랑 게시판**에서 각 장비가 고유한 시각적 성취감을 주도록 `1:1` 순수 화이트(`#FFFFFF`) 배경 고해상도 일러스트로 제작합니다.
+> **설계 원칙**: 노말(1단계) 등급부터 초라하지 않은 **세련된 실버 뱅가드 나이트 감성**으로 시작하여 레전더리(5단계) 제왕 장비까지 풀세트 색감과 장식이 단계별로 진화하도록 `1:1` 순수 화이트(`#FFFFFF`) 배경 고해상도 일러스트로 제작합니다.
 
 ## 📊 세부 카테고리 진행 현황
 
 | 부문 | 부위 & 역할 | 상태 | 통과된 후보 |
 | :---: | :--- | :--- | :---: |
-| **④-A** | 🗡️ **무기 1계열 — `대검 (Greatsword)`** 외형 & 5등급 아이콘 | 🔄 **5후보(`GS-1`부터 `GS-5`) 생성 완료 · 선택 대기 중** | - |
-| **④-B** | ⚔️ **무기 2계열 — `쌍검 (Dual Blades)`** 외형 & 5등급 아이콘 | 🔄 **5후보(`DB-1`부터 `DB-5`) 생성 완료 · 선택 대기 중** | - |
-| **④-C** | 🔮 **무기 3계열 — `마검 (Magic Runeblade)`** 외형 & 5등급 아이콘 | 🔄 **5후보(`MB-1`부터 `MB-5`) 생성 완료 · 선택 대기 중** | - |
-| **④-D** | 🛡️ **방어구 5부위 (`투구·갑옷·장갑·장화·벨트`)** 등급별 장비 아이콘 | ⏳ 2차 배치 예정 (투구 5종은 `design-candidates/equip-icons/helmets/` 선행 확보) | - |
-| **④-E** | 💍 **장신구 2부위 (`반지 3계열[환영/질풍/핏빛흡혈] · 목걸이`)** 등급별 아이콘 | ⏳ 2차 배치 예정 | - |
+| **④-A** | 🗡️ **무기 1계열 — `대검 (Greatsword)`** 외형 & 5등급 아이콘 | ✅ **5등급 전종 확정** (`public/assets/weapons/greatsword/` 정식 편입) | `GS-1`부터 `GS-5` 전종 확정 |
+| **④-B** | ⚔️ **무기 2계열 — `쌍검 (Dual Blades)`** 외형 & 5등급 아이콘 | ✅ **5등급 전종 확정** (`public/assets/weapons/dualblade/` 정식 편입) | `DB-1`부터 `DB-5` 전종 확정 |
+| **④-C** | 🔮 **무기 3계열 — `마검 (Magic Runeblade)`** 외형 & 5등급 아이콘 | ✅ **5등급 전종 확정** (`public/assets/weapons/magicblade/` 정식 편입) | `MB-1`부터 `MB-5` 전종 확정 |
+| **④-D** | 🛡️ **방어구 4부위 (`투구·갑옷·장갑·장화`)** 5등급 아이콘 세트 (20종) | 🔄 **20종 생성 완료 · 유저 선택 대기 중** | - |
+| **④-E** | 💍 **벨트 & 장신구 3부위 (`벨트 · 목걸이 · 반지[환영/질풍/핏빛흡혈]`)** (15종) | ⏳ 3차 배치 예정 | - |
 
 ---
 
-## 🗡️ ④-A. `대검 (Greatsword)` — 5후보
+## 🗡️ ④-A / B / C. 무기 3계열 (`대검 · 쌍검 · 마검`) — ✅ 15종 전원 확정 완료
 
-| 번호 | 5등급 진화 매칭 컨셉 | 미리보기 (`1:1`) |
-| :---: | :--- | :---: |
-| **GS-1** | **1단계 노말 — 수련 용병의 무광 강철 대검 (무장식 기본형)** | ![GS-1](../design-candidates/weapons/greatsword/gs_01.png) |
-| **GS-2** | **2단계 레어 — 아주르 프로스트윙 사파이어 대검** | ![GS-2](../design-candidates/weapons/greatsword/gs_02.png) |
-| **GS-3** | **3단계 에픽 — 아스트라 자수정 스타브레이커 대검** | ![GS-3](../design-candidates/weapons/greatsword/gs_03.png) |
-| **GS-4** | **4단계 유니크 — 솔라 발키리 황금 성광 대검** | ![GS-4](../design-candidates/weapons/greatsword/gs_04.png) |
-| **GS-5** | **5단계 레전더리 — 소버린 아스트라 드래곤 분열 신검** *(👑 대표 추천)* | ![GS-5](../design-candidates/weapons/greatsword/gs_05.png) |
+- **대검 (`GS-1`부터 `GS-5`)**: 실버 뱅가드 나이트 클레이모어(노말) → 아주르 프로스트윙(레어) → 아스트라 자수정(에픽) → 솔라 발키리 골드(유니크) → 소버린 아스트라 드래곤 분열 신검(레전더리)
+- **쌍검 (`DB-1`부터 `DB-5`)**: 실버 윈드러너 트윈 세이버(노말) → 글래시어 사파이어(레어) → 템페스트 에메랄드&바이올렛(에픽) → 발키리 백금·골드(유니크) → 이클립스&스타라이트 초월 쌍검(레전더리)
+- **마검 (`MB-1`부터 `MB-5`)**: 옵시디언 실버 초승달 스펠블레이드(노말) → 팬텀 프로스트소울(레어) → 어비설 자수정 분열 마검(에픽) → 솔라 이클립스 태양환 대마검(유니크) → 크림슨 블러드로드 마안 마검(레전더리)
 
 ---
 
-## ⚔️ ④-B. `쌍검 (Dual Blades)` — 5후보
+## 🛡️ ④-D. 방어구 4부위 (`투구 · 갑옷 · 장갑 · 장화`) 5등급 세트 — 20종 (검수 대기)
 
-| 번호 | 5등급 진화 매칭 컨셉 | 미리보기 (`1:1`) |
-| :---: | :--- | :---: |
-| **DB-1** | **1단계 노말 — 견습 모험가의 무광 강철 쌍단검 (무장식 기본형)** | ![DB-1](../design-candidates/weapons/dualblade/db_01.png) |
-| **DB-2** | **2단계 레어 — 글래시어 사파이어 트윈 팔콘 쌍검** | ![DB-2](../design-candidates/weapons/dualblade/db_02.png) |
-| **DB-3** | **3단계 에픽 — 템페스트 에메랄드 & 바이올렛 환영 비도 쌍검** | ![DB-3](../design-candidates/weapons/dualblade/db_03.png) |
-| **DB-4** | **4단계 유니크 — 발키리 페더라이트 백금·골드 쌍검** | ![DB-4](../design-candidates/weapons/dualblade/db_04.png) |
-| **DB-5** | **5단계 레전더리 — 이클립스 & 스타라이트 일식·성광 초월 쌍검** *(👑 대표 추천)* | ![DB-5](../design-candidates/weapons/dualblade/db_05.png) |
-
----
-
-## 🔮 ④-C. `마검 (Magic / Demon Runeblade)` — 5후보
-
-| 번호 | 5등급 진화 매칭 컨셉 | 미리보기 (`1:1`) |
-| :---: | :--- | :---: |
-| **MB-1** | **1단계 노말 — 초보 마검사의 기본 흑철 세검 (무발광 기본형)** | ![MB-1](../design-candidates/weapons/magicblade/mb_01.png) |
-| **MB-2** | **2단계 레어 — 팬텀 프로스트소울 부유 마나코어 룬검** | ![MB-2](../design-candidates/weapons/magicblade/mb_02.png) |
-| **MB-3** | **3단계 에픽 — 어비설 자수정 보이드위버 분열 마검** | ![MB-3](../design-candidates/weapons/magicblade/mb_03.png) |
-| **MB-4** | **4단계 유니크 — 솔라 이클립스 흑금 태양환 대마검** | ![MB-4](../design-candidates/weapons/magicblade/mb_04.png) |
-| **MB-5** | **5단계 레전더리 — 크림슨 블러드로드 마안(魔眼) 레전더리 마검** *(👑 대표 추천)* | ![MB-5](../design-candidates/weapons/magicblade/mb_05.png) |
+| 등급 테마 | 🪖 투구 (`HM`) | 🛡️ 갑옷 (`AR`) | 🧤 장갑 (`GL`) | 🥾 장화 (`BT`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **1. 노말 (실버 뱅가드)** | ![HM-1](../design-candidates/equip-icons/helmets/helmet_icon_01.png) | ![AR-1](../design-candidates/equip-icons/armor/armor_01.png) | ![GL-1](../design-candidates/equip-icons/gloves/gloves_01.png) | ![BT-1](../design-candidates/equip-icons/boots/boots_01.png) |
+| **2. 레어 (아주르 사파이어)** | ![HM-2](../design-candidates/equip-icons/helmets/helmet_icon_02.png) | ![AR-2](../design-candidates/equip-icons/armor/armor_02.png) | ![GL-2](../design-candidates/equip-icons/gloves/gloves_02.png) | ![BT-2](../design-candidates/equip-icons/boots/boots_02.png) |
+| **3. 에픽 (아스트라 자수정)** | ![HM-3](../design-candidates/equip-icons/helmets/helmet_icon_03.png) | ![AR-3](../design-candidates/equip-icons/armor/armor_03.png) | ![GL-3](../design-candidates/equip-icons/gloves/gloves_03.png) | ![BT-3](../design-candidates/equip-icons/boots/boots_03.png) |
+| **4. 유니크 (솔라 발키리)** | ![HM-4](../design-candidates/equip-icons/helmets/helmet_icon_04.png) | ![AR-4](../design-candidates/equip-icons/armor/armor_04.png) | ![GL-4](../design-candidates/equip-icons/gloves/gloves_04.png) | ![BT-4](../design-candidates/equip-icons/boots/boots_04.png) |
+| **5. 레전더리 (소버린 드래곤)** | ![HM-5](../design-candidates/equip-icons/helmets/helmet_icon_05.png) | ![AR-5](../design-candidates/equip-icons/armor/armor_05.png) | ![GL-5](../design-candidates/equip-icons/gloves/gloves_05.png) | ![BT-5](../design-candidates/equip-icons/boots/boots_05.png) |

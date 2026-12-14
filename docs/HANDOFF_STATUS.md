@@ -37,10 +37,11 @@
    - 정식 편입 위치: `public/assets/camp/camp_stage01_01_05.png`부터 `camp_stage11_clear50.png`까지 총 11종 (`1-4`, `2-2`, `3-3`, `4-4`, `5-1`, `6-4`, `7-1`, `8-5`, `9-1`, `10-2`, `11-1`).
 5. **③ 부위별 레이어 강화 이펙트 & 착용 투구 외형 (`✅ 25/25 전종 다중 채택 통과 및 정식 편입 완료`)**:
    - 갑옷 입체 수호 날개(`W-1`부터 `W-5`), 반지 발밑 회전 마법진(`C-1`부터 `C-5`), 투구 성광 왕관 헤일로(`H-1`부터 `H-5`), 무기 등 뒤 부유 환영 신검(`S-1`부터 `S-5`), `투구 투명화 OFF` 착용 투구 V2(`T2-1`부터 `T2-5`) 총 25종 전원 `public/assets/vfx/`(`wings/`, `circles/`, `halos/`, `swords/`, `helmets/`)에 정식 편입 완료 (`docs/CANDIDATES_04_VFX_AND_HELMETS.md`).
-6. **④ 8부위 장비 등급별 아이콘 & 무기 3계열 외형 (1차 배치: 무기 3계열 15장 생성 완료 · 선택 대기 중)**:
-   - 후보 위치: `design-candidates/weapons/greatsword/gs_01..05.png`(대검 5종), `dualblade/db_01..05.png`(쌍검 5종), `magicblade/mb_01..05.png`(마검 5종)
-   - 비교 시안 문서: `docs/CANDIDATES_05_EQUIP_AND_WEAPONS.md`
-   - **현재 상태**: 무기 3계열 15종(`GS-1`부터 `GS-5`, `DB-1`부터 `DB-5`, `MB-1`부터 `MB-5`) 유저 선택 대기 중 (확정 즉시 ④-2차 배치인 방어구·장신구 부위별 장비 아이콘 후보 생성 진행)
+6. **④ 8부위 장비 등급별 아이콘 & 무기 3계열 외형 (무기 15종 확정 편입 · 방어구 20종 컨펌 대기)**:
+   - **1차 배치 (`✅ '노말도 세련된 기사풍' V1 원본 기준 무기 3계열 15종 전원 확정`)**: `public/assets/weapons/` (`greatsword/gs_01..05.png`, `dualblade/db_01..05.png`, `magicblade/mb_01..05.png`) 정식 편입 완료.
+   - **2차 배치 (`🔄 방어구 4부위 × 5등급 = 20종 아이콘 생성 완료 · 유저 선택 대기 중`)**:
+     - `design-candidates/equip-icons/helmets/helmet_icon_01..05.png`(투구 5종), `armor/armor_01..05.png`(갑옷 5종), `gloves/gloves_01..05.png`(장갑 5종), `boots/boots_01..05.png`(장화 5종)
+   - 비교 시안 문서: `docs/CANDIDATES_05_EQUIP_AND_WEAPONS.md` (확정 즉시 ④-3차 배치인 `벨트 5종 · 목걸이 5종 · 반지 5종` 총 15종 생성으로 카테고리 ④ 완결 예정)
 
 ---
 
