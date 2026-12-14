@@ -49,10 +49,10 @@
 ## 3. 집 PC에서 `"동기화해줘"` 후 바로 이어서 진행할 작업 순서 (Next Steps)
 
 1. **④ 장비 아이콘 날개 0% 전면 리뉴얼 (`docs/CANDIDATES_05_EQUIP_AND_WEAPONS.md`)**:
-   - **④-6차 반지 3계열 (`🔄 날개 0% 리뉴얼 15종 생성 완료 · 유저 검수 대기 중`)**:
-     - 공용 `💍 반지 3계열` (`design-candidates/equip-icons/{rings_solar,rings_tempest,rings_crimson}/` 각 5등급 = 15종) — 유저 `"통과"` 시 `public/assets/equip/` 정식 편입
+   - **④-6차 반지 3계열 (`✅ 날개 0% 15종 전원 확정 및 public/assets/equip/ 정식 편입 완료`)**:
+     - `public/assets/equip/{rings_solar,rings_tempest,rings_crimson}/` 및 `legendary_deities/` 반영 완료
    - **기존 편입 장비 날개 제거 순차 교체 (무날개 14종 보존 · 날개 포함 80종 4배치 교체)**:
-     - **리뉴얼 1차 (`18종`)**: 공용 무기 12종(`gs_01-05`, `db_01-05`, `mb_03,05`) + 공용 투구 6종(`helmet_icon_02-04`, `helmet_*_05`)
+     - **리뉴얼 1차 (`🔄 18종 후보 생성 완료 · 유저 검수 대기 중`)**: 공용 무기 12종(`gs_01-05`, `db_01-05`, `mb_03,05`) + 공용 투구 6종(`helmet_icon_02-04`, `helmet_*_05`) — 유저 `"통과"` 시 `public/assets/` 교체 편입
      - **리뉴얼 2차 (`17종`)**: 공용 장갑 5종(`gloves_02,04`, `gloves_*_05`) + 남장화 6종(`boots_02-04`, `boots_*_05`) + 여힐롱부츠 6종(`boots_f_02-04`, `boots_*_f_05`)
      - **리뉴얼 3차 (`20종`)**: 남벨트 7종 + 여코르셋벨트 7종 + 공용 목걸이 6종(`necklace_02-04`, `necklace_*_05`)
      - **리뉴얼 4차 (`25종`)**: 남성 갑옷 12종(`성광 5 · 질풍 5 · 혈염 03,05`) + 여성 S라인 갑옷 13종(`성광 5 · 질풍 5 · 혈염 03-05`)
