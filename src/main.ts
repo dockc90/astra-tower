@@ -4,6 +4,8 @@ import {
   computePartyStats,
   CORE_RELICS,
   formatStageCode,
+  getApprovedSharedIconPath,
+  getApprovedWeaponIconPath,
   getArmorStats,
   getEnhanceRule,
   getFloorTheme,
@@ -18,11 +20,17 @@ import {
   RUNE_ORDER,
   RUNES
 } from './data/gameConfig';
-import { preloadAllAssets } from './engine/assetLoader';
+import {
+  buildClassAvatarPath,
+  getClassAvatarImage,
+  getLoadedSkinsForClass,
+  preloadAllAssets
+} from './engine/assetLoader';
 import { CombatSnapshot, GameEngine } from './engine/combatEngine';
 import {
   attemptEnhanceTarget,
   changePartySlotClass,
+  changePartySlotSkin,
   getCostWithAutoStone,
   getEffectiveEnhanceRate,
   loadSave,
@@ -33,7 +41,13 @@ import {
   triggerFloorBossRelicDraftIfEligible,
   unlockCompanionSlot
 } from './state/saveManager';
-import { EquipTarget, HeroClassId, PartySlotIndex, RuneElementId } from './types';
+import {
+  EquipTarget,
+  HeroClassId,
+  HeroSkinIndex,
+  PartySlotIndex,
+  RuneElementId
+} from './types';
 
 type LeftTab = 'forge' | 'party' | 'floors';
 
@@ -395,9 +409,13 @@ function renderForgeTab(): void {
           </button>
         `;
       }
+      const hasAvatar = getClassAvatarImage(slot.classId, slot.skinIndex) !== null;
+      const thumbHtml = hasAvatar
+        ? `<img class="mini-avatar-thumb" src="${buildClassAvatarPath(slot.classId, slot.skinIndex)}" alt="" />`
+        : cls.icon;
       return `
         <button class="slot-subbtn ${selectedSlot === idx ? 'active' : ''}" data-sel-slot="${idx}">
-          <span>${cls.icon} ${title} (${cls.shortName})</span>
+          <span style="display:inline-flex;align-items:center;gap:4px;">${thumbHtml} ${title} (${cls.shortName})</span>
           <span style="color:#ffe066;">${rune ? rune.icon : '⚔️'} +${slot.weapon.level}</span>
         </button>
       `;
@@ -470,12 +488,20 @@ function renderForgeTab(): void {
         }`
       : `보석 미장착 · 위 5색 씰 보석을 클릭해 속성 광채와 특수효과를 부여하세요 (${formatCostLabel(260, 2)})`;
 
+    const weaponImgPath = getApprovedWeaponIconPath(curSlot.classId, wItem.level);
+    const hasHeroThumb = getClassAvatarImage(curSlot.classId, curSlot.skinIndex) !== null;
+    const forgeIconInner = weaponImgPath
+      ? `<img src="${weaponImgPath}" alt="" />`
+      : hasHeroThumb
+        ? `<img src="${buildClassAvatarPath(curSlot.classId, curSlot.skinIndex)}" alt="" />`
+        : cls.weaponIcon;
+
     weaponCardHtml = `
       <div class="forge-card">
         <div class="forge-head">
           <div class="forge-title-wrap">
             <div class="forge-icon" style="border-color:${activeRune ? activeRune.color : wTier.badgeColor};">
-              ${cls.weaponIcon}
+              ${forgeIconInner}
             </div>
             <div>
               <div class="forge-name">${cls.weaponName} <span style="color:#ffe066;">+${wItem.level}</span></div>
@@ -541,7 +567,7 @@ function renderForgeTab(): void {
     <div class="shared-grid">
       <div class="shared-card">
         <div class="shared-title">
-          <span>🛡️ 공용 성갑</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;"><img class="mini-avatar-thumb" style="border-radius:5px;" src="${getApprovedSharedIconPath('armor', armorLv)}" alt="" /> 공용 성갑</span>
           <span style="color:#ffe066;">+${armorLv}</span>
         </div>
         <div class="shared-stat">파티 체력 ${armorStat.hp}→${armorNext.hp}<br>방어력 ${armorStat.def}→${armorNext.def}</div>
@@ -552,7 +578,7 @@ function renderForgeTab(): void {
 
       <div class="shared-card">
         <div class="shared-title">
-          <span>💍 공용 반지</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;"><img class="mini-avatar-thumb" style="border-radius:5px;" src="${getApprovedSharedIconPath('ring', ringLv)}" alt="" /> 공용 반지</span>
           <span style="color:#ffe066;">+${ringLv}</span>
         </div>
         <div class="shared-stat">자동회피 +${ringStat.autoDodge}%→+${ringNext.autoDodge}%<br>공속 +${ringStat.speedPct}%→+${ringNext.speedPct}%</div>
@@ -671,14 +697,46 @@ function renderPartyTab(): void {
         `;
       }).join('');
 
+      const loadedSkins = getLoadedSkinsForClass(slot.classId);
+      const hasAvatar = getClassAvatarImage(slot.classId, slot.skinIndex) !== null;
+      const headAvatar = hasAvatar
+        ? `<img class="mini-avatar-thumb" style="width:24px;height:24px;" src="${buildClassAvatarPath(slot.classId, slot.skinIndex)}" alt="" />`
+        : cls.icon;
+
+      const skinRowHtml =
+        loadedSkins.length > 0
+          ? `
+            <div class="skin-row">
+              <span style="font-size:10.5px;color:#d0c4e8;font-weight:700;">외형 선택</span>
+              <div class="skin-thumbs">
+                ${loadedSkins
+                  .map(
+                    (sk) => `
+                    <button
+                      class="skin-thumb-btn ${slot.skinIndex === sk ? 'selected' : ''}"
+                      data-skin-slot="${idx}"
+                      data-skin-idx="${sk}"
+                      title="${cls.shortName} 외형 ${sk}"
+                    >
+                      <img src="${buildClassAvatarPath(slot.classId, sk)}" alt="" />
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `
+          : '';
+
       return `
         <div class="party-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-weight:800;font-size:13px;color:${cls.color};">${cls.icon} ${title} · ${cls.name}</span>
+            <span style="font-weight:800;font-size:13px;color:${cls.color};display:inline-flex;align-items:center;gap:6px;">${headAvatar} ${title} · ${cls.name}</span>
             <span style="font-size:11px;color:#ffe066;">${cls.weaponIcon} +${slot.weapon.level} ${rune ? `${rune.icon}Lv.${slot.weapon.runeLevel}` : ''}</span>
           </div>
           <div style="font-size:11px;color:#b5a8cc;">${cls.roleLabel} — ${cls.desc}</div>
           <div class="class-pills">${pills}</div>
+          ${skinRowHtml}
         </div>
       `;
     })
@@ -719,6 +777,15 @@ function renderPartyTab(): void {
       refreshTopHud();
       renderLeftPanel();
       showToast(`${HERO_CLASSES[cid].icon} [${HERO_CLASSES[cid].name}] 전직 완료! (강화·보석 계승됨)`);
+    });
+  });
+
+  leftTabMount.querySelectorAll<HTMLButtonElement>('[data-skin-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.skinSlot) as PartySlotIndex;
+      const sk = Number(btn.dataset.skinIdx) as HeroSkinIndex;
+      changePartySlotSkin(save, idx, sk);
+      renderLeftPanel();
     });
   });
 }
@@ -905,10 +972,15 @@ function syncArenaLiveDom(snap: CombatSnapshot): void {
       const barPct = Math.min(100, Math.round((totalVal / maxContribution) * 100));
       const hpPct = Math.max(0, Math.min(100, Math.round((m.hp / Math.max(1, m.maxHp)) * 100)));
 
+      const hasMeterAvatar = getClassAvatarImage(slotCfg.classId, slotCfg.skinIndex) !== null;
+      const meterIconHtml = hasMeterAvatar
+        ? `<img class="mini-avatar-thumb" src="${buildClassAvatarPath(slotCfg.classId, slotCfg.skinIndex)}" alt="" />`
+        : cls.icon;
+
       return `
         <div class="meter-card">
           <div class="meter-head">
-            <span style="color:${cls.color};">${cls.icon} ${cls.shortName} <span style="color:#ffe066;">+${slotCfg.weapon.level}</span>${rune ? rune.icon : ''}</span>
+            <span style="color:${cls.color};display:inline-flex;align-items:center;gap:4px;">${meterIconHtml} ${cls.shortName} <span style="color:#ffe066;">+${slotCfg.weapon.level}</span>${rune ? rune.icon : ''}</span>
             <span style="color:#e9d8fd;">${totalVal.toLocaleString()}</span>
           </div>
           <div class="mini-track"><div class="mini-fill-hp" style="width:${hpPct}%"></div></div>

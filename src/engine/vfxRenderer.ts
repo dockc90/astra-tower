@@ -8,6 +8,7 @@ import {
   StageRole,
   VisualTierInfo
 } from '../types';
+import { getClassAvatarImage } from './assetLoader';
 
 export interface MicroParticleFx {
   x: number;
@@ -608,58 +609,92 @@ function drawSquadUnitToken(
     }
   }
 
-  // 5) 본체 다크·골드 아바타 토큰 (트랙 2의 깔끔한 가독성 계승)
+  // 5) 본체 다크·골드 아바타 메달리온 (컨펌된 고해상도 영웅 일러스트 클리핑 + 폴백 아이콘)
+  const avatarImg = getClassAvatarImage(stats.classMeta.id, stats.skinIndex);
+
   ctx.save();
   ctx.translate(x, y);
 
-  ctx.fillStyle = 'rgba(22, 18, 36, 0.96)';
-  ctx.strokeStyle = stats.classMeta.color;
-  ctx.lineWidth = aTier >= 2 ? 2.8 : 2.2;
+  ctx.fillStyle = '#120d1d';
   ctx.beginPath();
   ctx.arc(0, 0, radius, 0, Math.PI * 2);
   ctx.fill();
+
+  if (avatarImg) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(0, 0, radius - 1.2, 0, Math.PI * 2);
+    ctx.clip();
+    if (facingLeft) ctx.scale(-1, 1);
+    const drawSz = radius * 2.24;
+    ctx.drawImage(avatarImg, -drawSz * 0.5, -drawSz * 0.45, drawSz, drawSz);
+    ctx.restore();
+  } else {
+    ctx.font = `${Math.round(radius * 0.98)}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(stats.classMeta.icon, 0, 1);
+    ctx.textBaseline = 'alphabetic';
+  }
+
+  // 외곽 클래스·제련 컬러 메달리온 테두리
+  ctx.strokeStyle = stats.runeMeta ? stats.runeMeta.color : stats.classMeta.color;
+  ctx.lineWidth = aTier >= 2 ? 2.6 : 2.1;
+  ctx.beginPath();
+  ctx.arc(0, 0, radius, 0, Math.PI * 2);
   ctx.stroke();
 
-  // 갑옷 제련 시 은은한 내부 얇은 림 링
   if (aTier >= 1) {
     ctx.strokeStyle = armorTier.primaryColor;
-    ctx.globalAlpha = 0.45;
+    ctx.globalAlpha = 0.48;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.arc(0, 0, radius - 3.2, 0, Math.PI * 2);
+    ctx.arc(0, 0, radius - 3, 0, Math.PI * 2);
     ctx.stroke();
     ctx.globalAlpha = 1;
   }
 
-  // 직업 아이콘
-  ctx.font = `${Math.round(radius * 0.98)}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(stats.classMeta.icon, 0, 1);
-  ctx.textBaseline = 'alphabetic';
-
   // 6) 전용 무기 & 씰온라인 제련 별빛 스파클 + 보석 인챈트 이펙트
   ctx.save();
   if (facingLeft) ctx.scale(-1, 1);
-  const anchors = drawClassDedicatedWeapon(
-    ctx,
-    stats.classMeta.id,
-    weaponColor,
-    wTier >= 1 || runeId !== null,
-    swingProgress,
-    scale
-  );
-  drawWeaponSealRefinementFx(
-    ctx,
-    anchors,
-    wTier,
-    runeId,
-    stats.runeLevel,
-    weaponColor,
-    time,
-    stats.slotIndex * 3.1,
-    scale
-  );
+  if (avatarImg) {
+    // 초상화 내 캐릭터 얼굴을 가리지 않도록 메달리온 우측 무기 끝단에 씰 제련 스파클 정밀 배치
+    const rimAnchors = [
+      { x: radius * 0.96, y: -radius * 0.62 },
+      { x: radius * 1.08, y: radius * 0.08 }
+    ];
+    drawWeaponSealRefinementFx(
+      ctx,
+      rimAnchors,
+      wTier,
+      runeId,
+      stats.runeLevel,
+      weaponColor,
+      time,
+      stats.slotIndex * 3.1,
+      scale * 1.08
+    );
+  } else {
+    const anchors = drawClassDedicatedWeapon(
+      ctx,
+      stats.classMeta.id,
+      weaponColor,
+      wTier >= 1 || runeId !== null,
+      swingProgress,
+      scale
+    );
+    drawWeaponSealRefinementFx(
+      ctx,
+      anchors,
+      wTier,
+      runeId,
+      stats.runeLevel,
+      weaponColor,
+      time,
+      stats.slotIndex * 3.1,
+      scale
+    );
+  }
   ctx.restore();
 
   ctx.restore();
@@ -777,7 +812,7 @@ export function drawSquadShowcaseCanvas(
     drawSquadUnitToken(ctx, {
       x: px,
       y: py,
-      radius: idx === 0 ? 25 : 22,
+      radius: idx === 0 ? 27 : 24,
       stats: displayStats,
       armorTier: overrideTier ?? partySummary.armorTier,
       ringTier: overrideTier ?? partySummary.ringTier,
@@ -1005,7 +1040,7 @@ export function drawSquadArenaCanvas(
       drawSquadUnitToken(ctx, {
         x: a.x,
         y: a.y,
-        radius: 20,
+        radius: 22,
         stats: a.stats,
         armorTier: partySummary.armorTier,
         ringTier: partySummary.ringTier,

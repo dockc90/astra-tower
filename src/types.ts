@@ -17,10 +17,13 @@ export interface WeaponSlotState extends EquipItemState {
   runeLevel: number; // 0 (미장착) | 1 | 2 | 3
 }
 
+export type HeroSkinIndex = 1 | 2 | 3 | 4 | 5;
+
 export interface PartySlotConfig {
   slotIndex: PartySlotIndex;
   unlocked: boolean;
   classId: HeroClassId;
+  skinIndex: HeroSkinIndex;
   weapon: WeaponSlotState;
 }
 
@@ -113,6 +116,7 @@ export interface MemberComputedStats {
   slotIndex: PartySlotIndex;
   unlocked: boolean;
   classMeta: HeroClassMeta;
+  skinIndex: HeroSkinIndex;
   weaponLevel: number;
   weaponTier: VisualTierInfo;
   runeMeta: RuneMeta | null;

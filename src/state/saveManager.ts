@@ -12,6 +12,7 @@ import {
   EquipItemState,
   EquipTarget,
   HeroClassId,
+  HeroSkinIndex,
   PartySlotIndex,
   RuneElementId,
   SaveData,
@@ -50,10 +51,15 @@ export function loadSave(): SaveData {
         party: [0, 1, 2].map((i) => {
           const defSlot = base.party[i];
           const srcSlot = parsed.party?.[i];
+          const rawSkin = Number(srcSlot?.skinIndex ?? defSlot.skinIndex);
+          const skinIndex = (
+            rawSkin >= 1 && rawSkin <= 5 ? rawSkin : defSlot.skinIndex
+          ) as HeroSkinIndex;
           return {
             ...defSlot,
             ...(srcSlot ?? {}),
             slotIndex: i as PartySlotIndex,
+            skinIndex,
             weapon: {
               ...defSlot.weapon,
               ...(srcSlot?.weapon ?? {})
@@ -353,6 +359,20 @@ export function changePartySlotClass(
     return { ok: false, reason: '먼저 동료 슬롯을 영입해 주세요.' };
   }
   slot.classId = classId;
+  persistSave(save);
+  return { ok: true };
+}
+
+export function changePartySlotSkin(
+  save: SaveData,
+  slotIndex: PartySlotIndex,
+  skinIndex: HeroSkinIndex
+): { ok: boolean; reason?: string } {
+  const slot = save.party[slotIndex];
+  if (!slot.unlocked) {
+    return { ok: false, reason: '먼저 동료 슬롯을 영입해 주세요.' };
+  }
+  slot.skinIndex = skinIndex;
   persistSave(save);
   return { ok: true };
 }

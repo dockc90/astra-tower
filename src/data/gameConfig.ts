@@ -631,6 +631,7 @@ export function computePartyStats(
       slotIndex: slot.slotIndex,
       unlocked: slot.unlocked,
       classMeta: cls,
+      skinIndex: slot.skinIndex ?? 1,
       weaponLevel: slot.weapon.level,
       weaponTier: wTier,
       runeMeta,
@@ -1020,6 +1021,39 @@ export function getStageEnemyScaling(
   };
 }
 
+export function getEquipGradeIndex(level: number): 1 | 2 | 3 | 4 | 5 {
+  if (level >= 13) return 5;
+  if (level >= 10) return 4;
+  if (level >= 7) return 3;
+  if (level >= 4) return 2;
+  return 1;
+}
+
+export function getApprovedWeaponIconPath(
+  classId: HeroClassId,
+  level: number
+): string | null {
+  const g = String(getEquipGradeIndex(level)).padStart(2, '0');
+  if (classId === 'guardian') {
+    return `./assets/weapons/greatsword/greatsword_${g}.png`;
+  }
+  if (classId === 'assassin') {
+    return `./assets/weapons/dualblade/dualblade_${g}.png`;
+  }
+  return null;
+}
+
+export function getApprovedSharedIconPath(
+  kind: 'armor' | 'ring',
+  level: number
+): string {
+  const g = String(getEquipGradeIndex(level)).padStart(2, '0');
+  if (kind === 'armor') {
+    return `./assets/equip/armor_solar/armor_${g}.png`;
+  }
+  return `./assets/equip/rings_solar/ring_solar_${g}.png`;
+}
+
 export const DEFAULT_SAVE: SaveData = {
   version: 3,
   gold: 260,
@@ -1029,18 +1063,21 @@ export const DEFAULT_SAVE: SaveData = {
       slotIndex: 0,
       unlocked: true,
       classId: 'guardian',
+      skinIndex: 1,
       weapon: { level: 0, bonusRate: 0, pity: 0, runeId: null, runeLevel: 0 }
     },
     {
       slotIndex: 1,
       unlocked: false,
       classId: 'ranger',
+      skinIndex: 1,
       weapon: { level: 0, bonusRate: 0, pity: 0, runeId: null, runeLevel: 0 }
     },
     {
       slotIndex: 2,
       unlocked: false,
       classId: 'priest',
+      skinIndex: 2,
       weapon: { level: 0, bonusRate: 0, pity: 0, runeId: null, runeLevel: 0 }
     }
   ],
