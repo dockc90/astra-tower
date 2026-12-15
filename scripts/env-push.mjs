@@ -19,7 +19,9 @@
  */
 
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as nodeUtil from 'node:util';
@@ -77,6 +79,7 @@ function redact(input) {
 function parseArgs(argv) {
   const options = {
     dryRun: false,
+    force: false,
     file: '.env.local',
     help: false,
   };
@@ -85,6 +88,8 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (arg === '--dry-run') {
       options.dryRun = true;
+    } else if (arg === '--force') {
+      options.force = true;
     } else if (arg === '--file') {
       const next = argv[i + 1];
       if (!next || next.startsWith('--')) {
@@ -332,15 +337,99 @@ function formatKeyList(keys) {
   return keys.length > 0 ? keys.join(', ') : '(없음)';
 }
 
+const CACHE_REL_PATH = path.join('.vercel', '.env-sync-cache.json');
+
+function computeEnvKeyHash(key, value) {
+  const clean = String(value ?? '').replace(/\r\n/g, '\n').replace(/\r/g, '');
+  return createHash('sha256').update(`${key}\0${clean}`, 'utf8').digest('hex');
+}
+
+function readProjectBinding() {
+  const p = path.join(ROOT, '.vercel', 'project.json');
+  if (!fs.existsSync(p)) return null;
+  try {
+    const j = JSON.parse(fs.readFileSync(p, 'utf8'));
+    return j?.projectId ? `${j.orgId || ''}:${j.projectId}` : null;
+  } catch {
+    return null;
+  }
+}
+
+function readEnvHashCache(envRelFile) {
+  const binding = readProjectBinding();
+  if (!binding) return null;
+  const cachePath = path.join(ROOT, CACHE_REL_PATH);
+  if (!fs.existsSync(cachePath)) return null;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+    if (
+      parsed?.version === 1 &&
+      parsed?.projectBinding === binding &&
+      parsed?.envFile === envRelFile &&
+      parsed?.keyHashes &&
+      typeof parsed.keyHashes === 'object'
+    ) {
+      return parsed.keyHashes;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+function writeEnvHashCache(envRelFile, keyHashes) {
+  const binding = readProjectBinding();
+  if (!binding) return;
+  const cachePath = path.join(ROOT, CACHE_REL_PATH);
+  fs.mkdirSync(path.dirname(cachePath), { recursive: true });
+  fs.writeFileSync(
+    cachePath,
+    `${JSON.stringify(
+      {
+        version: 1,
+        projectBinding: binding,
+        envFile: envRelFile,
+        updatedAt: new Date().toISOString(),
+        keyHashes,
+      },
+      null,
+      2
+    )}\n`,
+    { encoding: 'utf8', mode: 0o600 }
+  );
+}
+
+function fetchRemoteDevelopmentValues() {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-env-diff-'));
+  const tmpFile = path.join(tmpDir, '.env.development.tmp');
+  try {
+    const res = runCommand(NPX_BIN, [
+      'vercel',
+      'env',
+      'pull',
+      tmpFile,
+      '--environment',
+      'development',
+      '--yes',
+      '--scope',
+      VERCEL_SCOPE,
+    ]);
+    if (res.status !== 0 || !fs.existsSync(tmpFile)) return null;
+    return parseEnvFile(tmpFile);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
 function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
-    console.log('Usage: node scripts/env-push.mjs [--dry-run] [--file <path>]');
+    console.log('Usage: node scripts/env-push.mjs [--dry-run] [--force] [--file <path>]');
     process.exit(0);
   }
 
   const targetFilePath = path.resolve(ROOT, options.file);
-  const displayFile = path.relative(ROOT, targetFilePath) || options.file;
+  const displayFile = (path.relative(ROOT, targetFilePath) || options.file).replace(/\\/g, '/');
   const modeLabel = options.dryRun ? '[DRY-RUN] ' : '';
 
   console.log(`=== ${modeLabel}[${VERCEL_SCOPE}/${VERCEL_PROJECT}] Development 환경변수 업로드 ===`);
@@ -348,37 +437,67 @@ function main() {
 
   if (!fs.existsSync(targetFilePath)) {
     console.log('  ℹ 대상 환경변수 파일이 존재하지 않아 업로드할 항목이 없습니다.');
-    console.log('\n[요약]');
-    console.log('  - 추가됨 (added): 0개');
-    console.log('  - 갱신됨 (updated): 0개');
-    console.log('  - 보호됨 (skippedProtected): 0개');
-    console.log('  - 제외됨 (skippedExcluded): 0개');
     return;
   }
 
   const envMap = parseEnvFile(targetFilePath);
-  ensureVercelReady();
-  const existingEntries = fetchExistingVercelEnvs();
-
-  const added = [];
-  const updated = [];
-  const skippedProtected = [];
   const skippedExcluded = [];
+  const candidateEntries = [];
+  const localHashes = {};
 
   for (const [key, value] of Object.entries(envMap)) {
-    if (!key || EXCLUDED_KEY_REGEX.test(key) || value.trim().length === 0) {
+    if (!key || EXCLUDED_KEY_REGEX.test(key) || value.trim().length === 0 || !VALID_ENV_KEY_REGEX.test(key)) {
       if (key) skippedExcluded.push(key);
       continue;
     }
+    candidateEntries.push([key, value]);
+    localHashes[key] = computeEnvKeyHash(key, value);
+  }
 
-    if (!VALID_ENV_KEY_REGEX.test(key)) {
-      skippedExcluded.push(key);
+  if (candidateEntries.length === 0) {
+    console.log('  ℹ 업로드할 사용자 환경변수가 없습니다.');
+    return;
+  }
+
+  if (!options.force) {
+    const cachedHashes = readEnvHashCache(displayFile);
+    if (
+      cachedHashes &&
+      candidateEntries.every(([key]) => cachedHashes[key] && cachedHashes[key] === localHashes[key])
+    ) {
+      console.log(
+        `  ✓ [빠른 통과] 변경된 환경변수 없음 (캐시 ${candidateEntries.length}개 키 일치 — Vercel 업로드 생략)`
+      );
+      return;
+    }
+  }
+
+  ensureVercelReady();
+  const existingEntries = fetchExistingVercelEnvs();
+  const remoteDevEnv = fetchRemoteDevelopmentValues();
+
+  const added = [];
+  const updated = [];
+  const unchanged = [];
+  const skippedProtected = [];
+  const nextCacheHashes = { ...(readEnvHashCache(displayFile) || {}) };
+
+  for (const [key, value] of candidateEntries) {
+    const matching = existingEntries.filter((entry) => entry?.key === key);
+    const hasAnyDev = matching.some((entry) => extractTargets(entry).includes('development'));
+
+    if (
+      !options.force &&
+      hasAnyDev &&
+      remoteDevEnv &&
+      Object.prototype.hasOwnProperty.call(remoteDevEnv, key) &&
+      remoteDevEnv[key] === value
+    ) {
+      unchanged.push(key);
+      nextCacheHashes[key] = localHashes[key];
       continue;
     }
 
-    const matching = existingEntries.filter((entry) => entry?.key === key);
-
-    // Protect keys where Development is shared with Production or Preview
     const isSharedProtected = matching.some((entry) => {
       const targets = extractTargets(entry);
       return (
@@ -389,6 +508,7 @@ function main() {
 
     if (isSharedProtected) {
       skippedProtected.push(key);
+      delete nextCacheHashes[key];
       continue;
     }
 
@@ -404,6 +524,7 @@ function main() {
         force: hasDevOnly,
         isPublicConfig,
       });
+      nextCacheHashes[key] = localHashes[key];
     }
 
     if (hasDevOnly) {
@@ -413,9 +534,14 @@ function main() {
     }
   }
 
+  if (!options.dryRun) {
+    writeEnvHashCache(displayFile, nextCacheHashes);
+  }
+
   console.log(`\n[요약] ${options.dryRun ? '(실제 업로드 미수행 — 시뮬레이션 결과)' : '(Vercel Development 반영 완료)'}`);
   console.log(`  - 추가됨 (added) [${added.length}개]: ${formatKeyList(added)}`);
   console.log(`  - 갱신됨 (updated) [${updated.length}개]: ${formatKeyList(updated)}`);
+  console.log(`  - 변경 없음 (unchanged) [${unchanged.length}개]`);
   console.log(`  - 보호됨 (skippedProtected — Production/Preview 공유 키) [${skippedProtected.length}개]: ${formatKeyList(skippedProtected)}`);
   console.log(`  - 제외됨 (skippedExcluded — 시스템 키/빈 값) [${skippedExcluded.length}개]: ${formatKeyList(skippedExcluded)}`);
 }
