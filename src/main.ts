@@ -46,6 +46,12 @@ sound.initExternalBgm();
 let activeTab: LeftTab = 'forge';
 let selectedSlot: PartySlotIndex = 0;
 let toastTimer: number | null = null;
+const isMobilePortraitInit =
+  window.matchMedia('(max-width: 960px) and (orientation: portrait)').matches ||
+  window.matchMedia('(max-width: 1023px) and (max-height: 540px)').matches;
+let mobileShowcaseCollapsed = isMobilePortraitInit;
+const isTouchDevice =
+  'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
@@ -77,10 +83,15 @@ app.innerHTML = `
     <main class="at-main-grid">
       <!-- 좌측: 3인 제련 쇼케이스 + 초심플 3탭 조작부 -->
       <section class="left-cabinet">
-        <div class="showcase-box">
+        <div class="showcase-box ${mobileShowcaseCollapsed ? 'mobile-collapsed' : ''}" id="showcase-box">
           <div class="showcase-head">
             <span class="showcase-title">✨ 스쿼드 제련</span>
-            <div class="preview-chips" id="preview-chips"></div>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <div class="preview-chips" id="preview-chips"></div>
+              <button class="showcase-toggle-btn" id="btn-toggle-showcase">
+                ${mobileShowcaseCollapsed ? '펼치기 ▼' : '접기 ▲'}
+              </button>
+            </div>
           </div>
           <canvas id="showcase-canvas"></canvas>
           <div class="synergy-strip" id="synergy-strip"></div>
@@ -153,6 +164,8 @@ const hudStage = document.querySelector<HTMLElement>('#hud-stage')!;
 const btnBgm = document.querySelector<HTMLButtonElement>('#btn-bgm')!;
 const btnSfx = document.querySelector<HTMLButtonElement>('#btn-sfx')!;
 
+const showcaseBoxEl = document.querySelector<HTMLDivElement>('#showcase-box')!;
+const btnToggleShowcase = document.querySelector<HTMLButtonElement>('#btn-toggle-showcase')!;
 const previewChipsEl = document.querySelector<HTMLDivElement>('#preview-chips')!;
 const synergyStripEl = document.querySelector<HTMLDivElement>('#synergy-strip')!;
 const leftTabMount = document.querySelector<HTMLDivElement>('#left-tab-mount')!;
@@ -262,6 +275,15 @@ btnAutoAdvance.addEventListener('click', () => {
 
 btnAwaken.addEventListener('click', () => {
   engine.triggerPartyAwakenDodge();
+});
+
+btnToggleShowcase.addEventListener('click', () => {
+  mobileShowcaseCollapsed = !mobileShowcaseCollapsed;
+  showcaseBoxEl.classList.toggle('mobile-collapsed', mobileShowcaseCollapsed);
+  btnToggleShowcase.textContent = mobileShowcaseCollapsed ? '펼치기 ▼' : '접기 ▲';
+  if (!mobileShowcaseCollapsed) {
+    window.setTimeout(() => engine.resize(), 30);
+  }
 });
 
 // 좌측 3탭 전환
@@ -924,9 +946,10 @@ function syncArenaLiveDom(snap: CombatSnapshot): void {
     btnAwaken.textContent = `⚡ 각성 재충전 중 (${snap.awakenCd.toFixed(1)}s)`;
   } else {
     btnAwaken.disabled = false;
+    const keyHint = isTouchDevice ? '' : ' (SPACE)';
     btnAwaken.textContent = snap.dangerAlert
-      ? '⚠️ 지금 [SPACE] 긴급 무적회피 + 각성!'
-      : '⚡ 파티 각성 · 긴급회피 (SPACE)';
+      ? `⚠️ 긴급 무적회피 + 각성!${keyHint}`
+      : `⚡ 파티 각성 · 긴급회피${keyHint}`;
   }
 }
 
