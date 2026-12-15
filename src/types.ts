@@ -1,29 +1,43 @@
-export type EquipSlot = 'weapon' | 'armor' | 'ring';
+export type HeroClassId = 'guardian' | 'ranger' | 'priest' | 'sorcerer' | 'assassin';
+
+export type RuneElementId = 'ruby' | 'sapphire' | 'topaz' | 'emerald' | 'diamond';
+
+export type PartySlotIndex = 0 | 1 | 2;
+
+export type EquipTarget = 'weapon_0' | 'weapon_1' | 'weapon_2' | 'armor' | 'ring';
 
 export interface EquipItemState {
   level: number;
-  bonusRate: number; // 실패 시 누적되는 보너스 성공 확률 (%p)
-  pity: number; // 0 ~ 100 (100 도달 시 다음 강화 100% 확정 성공)
+  bonusRate: number; // 실패 시 누적 보너스 성공 확률 (%p)
+  pity: number; // 0 - 100 (100 도달 시 확정 성공)
 }
 
-export interface StatElixirs {
-  powerLv: number; // 투사의 비약 (공격력)
-  vitalLv: number; // 수호의 비약 (최대체력·방어력)
-  agilityLv: number; // 바람의 비약 (자동회피율·공속·이속)
-  arcaneLv: number; // 비전의 비약 (스킬 위력·쿨타임 감소)
-  potionLv: number; // 성수 비약 업그레이드 (회복량·보유수)
+export interface WeaponSlotState extends EquipItemState {
+  runeId: RuneElementId | null;
+  runeLevel: number; // 0 (미장착) | 1 | 2 | 3
+}
+
+export interface PartySlotConfig {
+  slotIndex: PartySlotIndex;
+  unlocked: boolean;
+  classId: HeroClassId;
+  weapon: WeaponSlotState;
 }
 
 export interface SaveData {
+  version: 3;
   gold: number;
   stones: number;
-  equip: Record<EquipSlot, EquipItemState>;
-  training: StatElixirs;
+  party: [PartySlotConfig, PartySlotConfig, PartySlotConfig];
+  sharedArmor: EquipItemState;
+  sharedRing: EquipItemState;
+  relics: string[];
+  relicDraftFloors: number[];
+  pendingRelicChoices: string[] | null;
   highestFloor: number;
-  highestStage: number; // 1~5 (01, 02, 03 중간보스, 04, 05 층보스)
+  highestStage: number; // 1 - 5
   selectedFloor: number;
-  autoSkill: boolean;
-  autoDodge: boolean;
+  battleSpeed: 1 | 2 | 4;
   autoAdvance: boolean;
   soundOn: boolean;
   bgmOn: boolean;
@@ -41,27 +55,89 @@ export interface VisualTierInfo {
   ringDesc: string;
 }
 
-export interface ComputedStats {
+export interface HeroClassMeta {
+  id: HeroClassId;
+  name: string;
+  shortName: string;
+  weaponName: string;
+  icon: string;
+  weaponIcon: string;
+  roleLabel: string;
+  color: string;
+  accentColor: string;
+  hpMult: number;
+  atkMult: number;
+  defMult: number;
+  atkSpeedBase: number;
+  moveSpeedBase: number;
+  range: number;
+  critBonus: number;
+  dodgeBonus: number;
+  tauntWeight: number;
+  desc: string;
+}
+
+export interface RuneMeta {
+  id: RuneElementId;
+  name: string;
+  shortName: string;
+  icon: string;
+  color: string;
+  coreColor: string;
+  glowBg: string;
+  atkPct: [number, number, number];
+  critRateBonus: [number, number, number];
+  critDmgBonus: [number, number, number];
+  atkSpeedPct: [number, number, number];
+  bossDmgPct: [number, number, number];
+  effectSummary: [string, string, string];
+}
+
+export interface CoreRelicDef {
+  id: string;
+  name: string;
+  icon: string;
+  color: string;
+  desc: string;
+}
+
+export interface ElementalSynergyInfo {
+  id: 'superconduct' | 'melt' | 'sanctuary' | 'trinity';
+  name: string;
+  icon: string;
+  color: string;
+  desc: string;
+}
+
+export interface MemberComputedStats {
+  slotIndex: PartySlotIndex;
+  unlocked: boolean;
+  classMeta: HeroClassMeta;
+  weaponLevel: number;
+  weaponTier: VisualTierInfo;
+  runeMeta: RuneMeta | null;
+  runeLevel: number;
   atk: number;
   maxHp: number;
   def: number;
-  hpRegen: number;
   critChance: number;
   critMult: number;
   atkSpeed: number;
   moveSpeed: number;
-  autoDodgeChance: number;
-  baseAutoDodge: number;
-  ringAutoDodge: number;
-  statAutoDodge: number;
-  skillPowerMult: number;
-  cooldownReduction: number;
-  potionHealPct: number;
-  potionMaxCharges: number;
+  range: number;
+  dodgeChance: number;
+  bossDmgMult: number;
   combatPower: number;
-  weaponTier: VisualTierInfo;
+}
+
+export interface PartyComputedSummary {
+  members: [MemberComputedStats, MemberComputedStats, MemberComputedStats];
+  activeMembers: MemberComputedStats[];
+  totalCombatPower: number;
+  sharedDodgeChance: number;
   armorTier: VisualTierInfo;
   ringTier: VisualTierInfo;
+  synergies: ElementalSynergyInfo[];
 }
 
 export type StageRole = 'normal' | 'midboss' | 'floorboss';
@@ -69,13 +145,14 @@ export type StageRole = 'normal' | 'midboss' | 'floorboss';
 export interface EnemyArchetype {
   name: string;
   title?: string;
-  spriteKey: 'goblin' | 'skeleton' | 'midboss' | 'floorboss';
+  icon: string;
   tintColor: string;
   accentColor: string;
   scale: number;
   hpMult: number;
   atkMult: number;
   speed: number;
+  isRanged?: boolean;
   hasHeavySkill?: boolean;
   heavySkillName?: string;
   aoeRadius?: number;
@@ -85,7 +162,7 @@ export interface FloorTheme {
   floor: number;
   name: string;
   subtitle: string;
-  mapKey: 'ruins' | 'boss';
+  zoneIndex: number; // 0 - 4 (5대 권역)
   floorTint: string;
   ambientColor: string;
   recommendedPower: number;
