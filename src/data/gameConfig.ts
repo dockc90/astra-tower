@@ -1037,6 +1037,15 @@ export function getApprovedWeaponIconPath(
   if (classId === 'guardian') {
     return `./assets/weapons/greatsword/greatsword_${g}.png`;
   }
+  if (classId === 'ranger') {
+    return `./assets/squad/weapons/bow/bow_${g}.png`;
+  }
+  if (classId === 'priest') {
+    return `./assets/squad/weapons/scepter/scepter_${g}.png`;
+  }
+  if (classId === 'sorcerer') {
+    return `./assets/squad/weapons/staff/staff_${g}.png`;
+  }
   if (classId === 'assassin') {
     return `./assets/weapons/dualblade/dualblade_${g}.png`;
   }
